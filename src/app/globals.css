@@ -1,26 +1,126 @@
-@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-poppins);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-poppins);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Utility Classes */
+.gradient-text {
+  background: linear-gradient(135deg, #3D17A0 0%, #F59E0B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-btn {
+  display: inline-block;
+  background: linear-gradient(135deg, #3D17A0 0%, #9059E9 100%);
+  color: white;
+  font-weight: 600;
+  padding: 0.75rem 2rem;
+  border-radius: 9999px;
+  transition: transform 0.3s;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.gradient-btn:hover {
+  transform: scale(1.05);
+}
+
+.gradient-btn:active {
+  transform: scale(0.95);
+}
+
+.gradient-btn-outline {
+  display: inline-block;
+  border: 2px solid #4F1EC8;
+  color: #3D17A0;
+  font-weight: 600;
+  padding: 0.75rem 2rem;
+  border-radius: 9999px;
+  transition: all 0.3s;
+  background-color: transparent;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.gradient-btn-outline:hover {
+  background-color: #F3EDFD;
+}
+
+.gradient-btn-outline:active {
+  transform: scale(0.95);
+}
+
+.section-padding {
+  padding: 4rem 1rem;
+}
+
+@media (sm) {
+  .section-padding {
+    padding: 4rem 1.5rem;
+  }
+}
+
+@media (lg) {
+  .section-padding {
+    padding: 4rem 2rem;
+  }
+}
+
+.container-max {
+  max-width: 80rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.card {
+  background-color: white;
+  border-radius: 1rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  border: 1px solid #f3f4f6;
+  padding: 1.5rem;
+}
+
+.card-hover {
+  transition: all 0.3s;
+}
+
+.card-hover:hover {
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  border-color: #B693D4;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  background-color: #F3EDFD;
+  color: #3D17A0;
+}
+
+.badge-accent {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  background-color: #FFFBEB;
+  color: #D97706;
 }
